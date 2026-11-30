@@ -1,0 +1,39 @@
+name: Security & Build CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+# Permissoes minimas (somente leitura) para bloquear escalacao de privilegios em PRs externos
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Build, Crypto Test & Supply-Chain Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies safely (block lifecycle install scripts)
+        run: npm ci --ignore-scripts
+
+      - name: Audit production dependencies for high/critical vulnerabilities
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Run Salsa20 & GT7 Protocol Self-Test
+        run: node server/selfTest.js
+
+      - name: Build production bundle
+        run: node node_modules/vite/bin/vite.js build

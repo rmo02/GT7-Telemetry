@@ -1,0 +1,6 @@
+node_modules
+dist
+.env
+gt7.config.json
+gt7CarsCache.json
+*.log

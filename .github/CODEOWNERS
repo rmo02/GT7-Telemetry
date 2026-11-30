@@ -1,0 +1,6 @@
+# Exige aprovacao obrigatoria do mantenedor (@rmo02) em qualquer Pull Request para todos os arquivos do repositorio
+* @rmo02
+/.github/ @rmo02
+/server/ @rmo02
+/package.json @rmo02
+/package-lock.json @rmo02
