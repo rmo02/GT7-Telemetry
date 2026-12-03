@@ -37,3 +37,7 @@ jobs:
 
       - name: Build production bundle
         run: node node_modules/vite/bin/vite.js build
+
+      - name: Run Android (Expo 58) GT7 Core Self-Test
+        run: node mobile/scripts/selfTest.mjs
+

@@ -101,7 +101,27 @@ Depois, abra http://localhost:5173 no navegador:
 2. Para conectar ao **PS4 / PS5**:
    - No PlayStation, veja o endereço IPv4 em `Configurações → Rede → Status da Conexão → Exibir Status`.
    - Clique em **PS5 / PS4 LIVE** no topo do painel, informe o IP do console e clique em **CONECTAR PS**.
-3. Para abrir no **celular/tablet preso ao volante**, clique no botão **CONEXÃO / WI-FI** no topo para ver o endereço local da sua rede e toque em **TELA CHEIA**.
+3. Para abrir no **celular/tablet preso ao volante** via navegador, clique no botão **CONEXÃO / WI-FI** no topo para ver o endereço local da sua rede e toque em **TELA CHEIA**.
+
+---
+
+## App Android Nativo (`.APK` Independente — Sem PC)
+
+Além da versão Web/Desktop, o repositório inclui em [`mobile/`](./mobile/README.md) um aplicativo nativo para **Android** construído com **Expo SDK 58 (`~58.1.1`)** e módulo nativo em **Kotlin (`gt7-udp`)** que conecta seu celular ou tablet **diretamente ao PS4 / PS5 via Wi-Fi (`UDP 33739 / 33740`)**, sem precisar deixar o computador ligado!
+
+```bash
+cd mobile
+npm.cmd install
+
+# Opção A: Gerar .APK instalável na nuvem (EAS Build — sem precisar do Android Studio)
+npm.cmd run build:apk:eas
+
+# Opção B: Gerar projeto nativo Android e compilar localmente via Android SDK / Gradle
+npm.cmd run prebuild:android
+npm.cmd run build:apk:local
+```
+
+Consulte o guia completo em [`mobile/README.md`](./mobile/README.md).
 
 ---
 
@@ -120,6 +140,7 @@ Depois, abra http://localhost:5173 no navegador:
 - [x] Descriptografia `Salsa20` compatível com pacotes estendidos de 344 bytes (`~`)
 - [x] Auto-detecção de 78 circuitos do GT7 + Fita 3D com altimetria e pedais
 - [x] Painel MoTeC GT3 + Parede de Engenharia (Setores, Câmbio, FFB e CSV) + Radar Doppler
+- [x] Aplicativo **Android Nativo (`.APK` via Expo SDK 58 + Kotlin UDP)** com conexão direta ao PS4/PS5 sem PC
 - [ ] Empacotamento **Desktop Portátil (`.exe`)** de clique único com geração automática de **QR Code** para conexão instantânea do celular
 - [ ] Comparação de *Ghost Car* (volta fantasma) ao vivo sobre o mapa 3D
 

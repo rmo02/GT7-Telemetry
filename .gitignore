@@ -4,3 +4,16 @@ dist
 gt7.config.json
 gt7CarsCache.json
 *.log
+
+# Aplicativo Android (Expo SDK 58)
+mobile/node_modules
+mobile/.expo
+mobile/dist
+mobile/dist-verify
+mobile/web-build
+mobile/android
+mobile/ios
+*.apk
+*.aab
+*.jks
+*.keystore
